@@ -1,0 +1,9 @@
+var HARGA={'Paket Ganti Oli':290000,'Paket Oli + Tune Up':390000,'Paket Servis Lengkap':850000,'Gurah Mesin':200000,'Servis Rem':200000,'Servis AC Mobil':500000,'Kopling & Transmisi':450000,'Kaki-Kaki & Suspensi':0,'Kelistrikan & Aki':0};
+function rupiah(n){return 'Rp'+n.toLocaleString('id-ID');}
+function hitung(){var l=document.getElementById('f-layanan').value;var h=HARGA[l]||0;var el=document.getElementById('estimasi-hasil');el.textContent=h?'Estimasi: mulai '+rupiah(h)+'*':'Estimasi: perlu cek dulu — chat kami';return h;}
+document.getElementById('f-layanan').addEventListener('change',hitung);hitung();
+document.querySelectorAll('[data-layanan]').forEach(function(c){c.addEventListener('click',function(){document.getElementById('f-layanan').value=c.getAttribute('data-layanan');hitung();document.getElementById('booking').scrollIntoView({behavior:'smooth'});});});
+document.getElementById('booking-form').addEventListener('submit',function(e){e.preventDefault();var nama=document.getElementById('f-nama').value.trim();var l=document.getElementById('f-layanan').value;var mobil=document.getElementById('f-mobil').value.trim();var t=document.getElementById('f-tanggal').value;var tgl=t?new Date(t+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'-';var h=hitung();var pesan='Halo RPM Auto Service, saya '+nama+' mau booking '+l+(mobil?' untuk mobil '+mobil:'')+', rencana datang '+tgl+'.'+(h?' Estimasi di website mulai '+rupiah(h)+'.':'')+' Mohon info slotnya, terima kasih.';window.open('https://wa.me/6281325032001?text='+encodeURIComponent(pesan),'_blank');});
+document.getElementById('f-tanggal').min=new Date().toISOString().split('T')[0];
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}});},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
